@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>System Architecture Diagram</title>
+<link rel="stylesheet" href="./public/css/style.css">
+</head>
+<body>
+<div class="wrapper">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="header-label">Technical Reference · v1.0</div>
+    <h1>System Architecture</h1>
+    <p>Violation Detection &amp; Automated Notification Pipeline</p>
+  </div>
+
+  <!-- ══════════════ MAIN FLOW ══════════════ -->
+  <div class="main-flow">
+
+    <!-- 1. Frontend -->
+    <div class="layer">
+      <div class="layer-inner">
+        <div class="layer-icon icon-blue">🖥️</div>
+        <div class="layer-body">
+          <div class="layer-title" style="color:#60a5fa">Frontend Layer</div>
+          <div class="layer-subtitle">Client-Side Application</div>
+          <div class="layer-tags">
+            <span class="tag c-blue">React.js</span>
+            <span class="tag c-blue">REST / WebSocket</span>
+            <span class="tag c-blue">Live Video Feed</span>
+          </div>
+        </div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--text-muted);text-align:right;line-height:1.8">
+          PORT 3000<br>Browser Client
+        </div>
+      </div>
+    </div>
+
+    <!-- Arrow -->
+    <div class="arrow">
+      <div class="arrow-line"></div>
+      <div class="arrow-head"></div>
+      <div class="arrow-label">HTTP / WS</div>
+    </div>
+
+    <!-- 2. Backend -->
+    <div class="layer">
+      <div class="layer-inner">
+        <div class="layer-icon icon-cyan">⚙️</div>
+        <div class="layer-body">
+          <div class="layer-title" style="color:#22d3ee">Backend API Layer</div>
+          <div class="layer-subtitle">Application Server</div>
+          <div class="layer-tags">
+            <span class="tag c-cyan">FastAPI</span>
+            <span class="tag c-cyan">Python 3.11</span>
+            <span class="tag c-cyan">Uvicorn</span>
+            <span class="tag c-cyan">REST Endpoints</span>
+          </div>
+        </div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--text-muted);text-align:right;line-height:1.8">
+          PORT 8001<br>
+        </div>
+      </div>
+    </div>
+
+    <!-- Arrow -->
+    <div class="arrow">
+      <div class="arrow-line"></div>
+      <div class="arrow-head"></div>
+      <div class="arrow-label">Inference Request</div>
+    </div>
+
+    <!-- 3. AI Model -->
+    <div class="layer">
+      <div class="layer-inner">
+        <div class="layer-icon icon-amber">🤖</div>
+        <div class="layer-body">
+          <div class="layer-title" style="color:#fbbf24">AI Inference Layer</div>
+          <div class="layer-subtitle">Computer Vision Engine</div>
+          <div class="layer-tags">
+            <span class="tag c-amber">YOLOv8 / Ultralytics</span>
+            <span class="tag c-amber">GPU / CUDA</span>
+            <span class="tag c-amber">Real-time Detection</span>
+            <span class="tag c-amber">Confidence Score</span>
+          </div>
+        </div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--text-muted);text-align:right;line-height:1.8">
+          Model Inference<br>Frame Analysis
+        </div>
+      </div>
+    </div>
+
+    <!-- Arrow — detection result -->
+    <div class="arrow">
+      <div class="arrow-line" style="background: linear-gradient(to bottom, rgba(239,68,68,0.6), rgba(239,68,68,0.2));"></div>
+      <div class="arrow-head" style="border-top-color: rgba(239,68,68,0.6);"></div>
+      <div class="arrow-label" style="color: #f87171;">Detection Result</div>
+    </div>
+
+    <!-- Decision gate -->
+    <div style="display:flex;align-items:center;gap:10px;margin:2px 0 10px 0;">
+      <div style="flex:1;height:1px;background:var(--border);"></div>
+      <div style="
+        font-family:'JetBrains Mono',monospace;
+        font-size:11px;
+        font-weight:700;
+        letter-spacing:0.1em;
+        color:#f87171;
+        padding: 6px 14px;
+        border: 1px solid rgba(239,68,68,0.5);
+        border-radius: 20px;
+        background: rgba(239,68,68,0.08);
+        white-space:nowrap;
+      ">⚠ VIOLATION DETECTED</div>
+      <div style="flex:1;height:1px;background:var(--border);"></div>
+    </div>
+
+    <!-- Branch: DB + n8n side by side -->
+    <div class="branch-grid">
+
+      <!-- DB Path -->
+      <div class="branch-path violation-path">
+        <div class="branch-path-label" style="color:#34d399">① Log to Database</div>
+        <div class="layer">
+          <div class="layer-inner">
+            <div class="layer-icon icon-green">🗄️</div>
+            <div class="layer-body">
+              <div class="layer-title" style="color:#34d399;font-size:13px;">PostgreSQL</div>
+              <div class="layer-subtitle">Event Persistence</div>
+              <div class="layer-tags">
+                <span class="tag c-green">violations</span>
+                <span class="tag c-green">timestamp</span>
+                <span class="tag c-green">snapshot</span>
+                <span class="tag c-green">confidence</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="small-arrow" style="margin:6px 0">
+          <svg width="12" height="16" viewBox="0 0 12 16" fill="none">
+            <line x1="6" y1="0" x2="6" y2="12" stroke="#34d399" stroke-width="1.5"/>
+            <polyline points="2,8 6,13 10,8" fill="none" stroke="#34d399" stroke-width="1.5"/>
+          </svg>
+        </div>
+        <div class="layer">
+          <div class="layer-inner">
+            <div class="layer-icon icon-green" style="font-size:14px;">📋</div>
+            <div class="layer-body">
+              <div class="layer-title" style="color:#34d399;font-size:13px;">Event Log Entry</div>
+              <div class="layer-subtitle">Structured Record Saved</div>
+              <div class="layer-tags">
+                <span class="tag c-green">INSERT</span>
+                <span class="tag c-green">event_id</span>
+                <span class="tag c-green">location</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- n8n Path -->
+      <div class="branch-path violation-path">
+        <div class="branch-path-label" style="color:#a78bfa">② Trigger Notification</div>
+        <div class="layer">
+          <div class="layer-inner">
+            <div class="layer-icon icon-purple">🔁</div>
+            <div class="layer-body">
+              <div class="layer-title" style="color:#a78bfa;font-size:13px;">n8n Workflow</div>
+              <div class="layer-subtitle">Automation Engine</div>
+              <div class="layer-tags">
+                <span class="tag c-purple">Webhook Trigger</span>
+                <span class="tag c-purple">POST /webhook</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="small-arrow" style="margin:6px 0">
+          <svg width="12" height="16" viewBox="0 0 12 16" fill="none">
+            <line x1="6" y1="0" x2="6" y2="12" stroke="#a78bfa" stroke-width="1.5"/>
+            <polyline points="2,8 6,13 10,8" fill="none" stroke="#a78bfa" stroke-width="1.5"/>
+          </svg>
+        </div>
+        <div class="layer">
+          <div class="layer-inner">
+            <div class="layer-icon icon-orange">📱</div>
+            <div class="layer-body">
+              <div class="layer-title" style="color:#fb923c;font-size:13px;">SMS Notification</div>
+              <div class="layer-subtitle">Twilio / SMS Gateway</div>
+              <div class="layer-tags">
+                <span class="tag c-orange">Alert Message</span>
+                <span class="tag c-orange">Recipient</span>
+                <span class="tag c-orange">Timestamp</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Arrow down to CI/CD -->
+    <div class="arrow" style="margin-top:8px">
+      <div class="arrow-line"></div>
+      <div class="arrow-head"></div>
+      <div class="arrow-label">Push to Repo</div>
+    </div>
+
+    <!-- CI/CD Layer -->
+    <div class="layer">
+      <div class="layer-inner">
+        <div class="layer-icon" style="background:rgba(236,72,153,0.15);font-size:20px;">🔄</div>
+        <div class="layer-body">
+          <div class="layer-title" style="color:#f472b6">CI/CD Pipeline</div>
+          <div class="layer-subtitle">Continuous Integration &amp; Deployment</div>
+          <div class="layer-tags">
+            <span class="tag" style="background:rgba(236,72,153,0.12);border-color:rgba(236,72,153,0.3);color:#f472b6;">GitHub Actions</span>
+            <span class="tag" style="background:rgba(236,72,153,0.12);border-color:rgba(236,72,153,0.3);color:#f472b6;">Run Tests</span>
+            <span class="tag" style="background:rgba(236,72,153,0.12);border-color:rgba(236,72,153,0.3);color:#f472b6;">Build Docker Image</span>
+            <span class="tag" style="background:rgba(236,72,153,0.12);border-color:rgba(236,72,153,0.3);color:#f472b6;">Push to Registry</span>
+            <span class="tag" style="background:rgba(236,72,153,0.12);border-color:rgba(236,72,153,0.3);color:#f472b6;">Auto Deploy on Merge</span>
+          </div>
+        </div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--text-muted);text-align:right;line-height:1.8">
+          main / dev branch<br>Automated Workflow
+        </div>
+      </div>
+    </div>
+
+    <!-- Arrow down to infra -->
+    <div class="arrow">
+      <div class="arrow-line"></div>
+      <div class="arrow-head"></div>
+      <div class="arrow-label">Containerised Deploy</div>
+    </div>
+
+    <!-- 4. Infra -->
+    <div class="layer">
+      <div class="layer-inner">
+        <div class="layer-icon icon-blue">☁️</div>
+        <div class="layer-body">
+          <div class="layer-title" style="color:#60a5fa">Infrastructure Layer</div>
+          <div class="layer-subtitle">Deployment &amp; Orchestration</div>
+          <div class="layer-tags">
+            <span class="tag c-blue">Docker</span>
+            <span class="tag c-blue">docker-compose</span>
+            <span class="tag c-blue">Nginx Reverse Proxy</span>
+            <!-- <span class="tag c-blue">Cloud (AWS / GCP)</span> -->
+          </div>
+        </div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--text-muted);text-align:right;line-height:1.8">
+          Production Env<br>Scalable Deploy
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /main-flow -->
+
+  <!-- Legend -->
+  <div class="footnote" style="margin-top:32px;">
+    <div class="footnote-title">Legend</div>
+    <div class="legend">
+      <div class="legend-item"><div class="legend-dot" style="background:#60a5fa"></div>Frontend / Infra</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#22d3ee"></div>Backend API</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#fbbf24"></div>AI Inference</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#f87171"></div>Violation Path</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#34d399"></div>Database Logging</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#a78bfa"></div>n8n Automation</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#fb923c"></div>SMS Alert</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#f472b6"></div>CI/CD Pipeline</div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
